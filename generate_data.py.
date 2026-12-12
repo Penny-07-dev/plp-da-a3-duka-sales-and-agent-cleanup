@@ -1,0 +1,40 @@
+
+import pandas as pd
+import numpy as np
+
+# Generate Duka sales data
+np.random.seed(2026)
+
+branches = ["Nairobi", "Mombasa", "Kisumu", "Nakuru"]
+channels = ["Walk-in", "Online", "Agent"]
+products = ["Laptop", "Phone", "Tablet", "Accessories"]
+
+data = {
+    "order_id": range(1, 1001),
+    "branch": np.random.choice(branches, 1000),
+    "channel": np.random.choice(channels, 1000),
+    "product": np.random.choice(products, 1000),
+    "quantity": np.random.randint(1, 6, 1000),
+    "unit_price": np.random.randint(5000, 100000, 1000),
+    "agent_id": np.random.randint(1, 21, 1000)
+}
+
+df = pd.DataFrame(data)
+df.to_csv("duka_sales.csv", index=False)
+
+# Generate agent data
+np.random.seed(44)
+
+agents = pd.DataFrame({
+    "agent_id": range(1, 21),
+    "agent_name": [f"Agent_{i}" for i in range(1, 21)],
+    "branch": np.random.choice(branches, 20)
+})
+
+agents.to_csv("agents.csv", index=False)
+
+# Generate agent transactions
+agent_transactions = df[["order_id", "agent_id", "quantity", "unit_price"]].copy()
+agent_transactions.to_csv("agent_transactions.csv", index=False)
+
+print("Duka data generated successfully!")
